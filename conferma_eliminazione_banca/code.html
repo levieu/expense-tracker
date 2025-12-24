@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conferma Eliminazione Banca</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-gray-100 dark:bg-gray-900 flex justify-center items-center min-h-screen p-0 sm:p-4 font-display">
+<!-- Phone Simulator Container -->
+<div class="relative w-full max-w-sm h-screen sm:h-[812px] bg-background-light dark:bg-background-dark sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col border border-gray-200 dark:border-gray-800">
+<!-- Background Content (Simulating the App Behind the Modal) -->
+<div class="flex-1 flex flex-col relative z-0">
+<!-- Header -->
+<div class="px-5 pt-12 pb-4 flex items-center justify-between">
+<span class="material-symbols-outlined text-gray-900 dark:text-white cursor-pointer">arrow_back</span>
+<h1 class="text-lg font-bold text-gray-900 dark:text-white">Dettagli Banca</h1>
+<span class="material-symbols-outlined text-gray-900 dark:text-white cursor-pointer">more_horiz</span>
+</div>
+<!-- Bank Info Card -->
+<div class="px-4 py-4">
+<div class="bg-gradient-to-br from-[#136dec] to-[#0a4aa0] rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl">account_balance</span>
+</div>
+<p class="text-sm opacity-80 mb-1">Conto Corrente</p>
+<h2 class="text-2xl font-bold mb-8">Intesa Sanpaolo</h2>
+<p class="text-lg tracking-widest font-mono">**** **** **** 4291</p>
+</div>
+</div>
+<!-- Settings List -->
+<div class="px-4 mt-2 space-y-3">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-[#1a2634] rounded-xl shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">edit</span>
+</div>
+<span class="text-gray-900 dark:text-white font-medium">Modifica Nome</span>
+</div>
+<span class="material-symbols-outlined text-gray-400">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-white dark:bg-[#1a2634] rounded-xl shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">link</span>
+</div>
+<span class="text-gray-900 dark:text-white font-medium">Gestisci Collegamenti</span>
+</div>
+<span class="material-symbols-outlined text-gray-400">chevron_right</span>
+</div>
+<!-- Delete Item (Trigger) -->
+<div class="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/10 rounded-xl shadow-sm border border-red-100 dark:border-red-900/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center text-red-600 dark:text-red-400">
+<span class="material-symbols-outlined">delete</span>
+</div>
+<span class="text-red-600 dark:text-red-400 font-medium">Elimina Banca</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dark Overlay Backdrop -->
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity"></div>
+<!-- Modal / Bottom Sheet -->
+<div class="absolute bottom-0 left-0 w-full z-50 transform transition-transform duration-300 ease-out">
+<div class="flex flex-col bg-background-light dark:bg-background-dark rounded-t-[32px] shadow-[0_-8px_30px_rgba(0,0,0,0.3)] pb-8 overflow-hidden border-t border-white/10">
+<!-- BottomSheetHandle -->
+<div class="flex w-full flex-col items-center pt-3 pb-2">
+<div class="h-1.5 w-12 rounded-full bg-gray-300 dark:bg-[#3b4554]"></div>
+</div>
+<!-- Icon -->
+<div class="flex justify-center pt-4 pb-2">
+<div class="flex items-center justify-center h-16 w-16 rounded-full bg-red-100 dark:bg-red-900/20">
+<span class="material-symbols-outlined text-red-600 dark:text-red-400 text-[32px]">warning</span>
+</div>
+</div>
+<!-- HeadlineText -->
+<div class="px-6 text-center pt-4 pb-2">
+<h3 class="text-gray-900 dark:text-white tracking-tight text-2xl font-bold leading-tight">Elimina Banca?</h3>
+</div>
+<!-- BodyText -->
+<div class="px-8 text-center pb-6">
+<p class="text-gray-600 dark:text-gray-400 text-base font-normal leading-relaxed">
+                        Sei sicuro di voler eliminare questa banca? Questa azione non può essere annullata. <br/>
+<span class="text-gray-500 dark:text-gray-500 text-sm mt-2 block">Nota: non è possibile eliminare una banca se ci sono transazioni associate.</span>
+</p>
+</div>
+<!-- Actions -->
+<div class="flex flex-col px-6 gap-3 pt-2">
+<!-- SingleButton (Confirm) -->
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-primary hover:bg-blue-600 active:scale-[0.98] transition-all text-white text-base font-bold leading-normal tracking-[0.015em] shadow-lg shadow-blue-900/20">
+<span class="truncate">Conferma</span>
+</button>
+<!-- SingleButton (Cancel) -->
+<button class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl h-14 px-5 bg-transparent hover:bg-gray-100 dark:hover:bg-white/5 active:scale-[0.98] transition-all text-gray-500 dark:text-gray-400 text-base font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Annulla</span>
+</button>
+</div>
+<!-- Bottom Spacer for Home Indicator -->
+<div class="h-6 w-full"></div>
+</div>
+</div>
+</div>
+</body></html>

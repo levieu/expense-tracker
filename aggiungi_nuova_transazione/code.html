@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="it"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aggiungi Nuova Transazione</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-dark": "#1c2431",
+                        "text-secondary": "#9da8b9",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", 
+                        "lg": "0.5rem", 
+                        "xl": "0.75rem", 
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar hide for cleaner UI */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased overflow-hidden">
+<div class="relative flex h-full min-h-screen w-full flex-col max-w-md mx-auto overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Top App Bar -->
+<div class="flex flex-col gap-2 p-4 pb-2 shrink-0 z-10">
+<div class="flex items-center h-12 justify-between">
+<!-- Cancel / Close -->
+<button class="text-slate-900 dark:text-white flex size-12 shrink-0 items-center justify-start focus:outline-none active:opacity-70 transition-opacity">
+<span class="material-symbols-outlined" style="font-size: 28px;">close</span>
+</button>
+<!-- Save Action -->
+<button class="flex h-12 items-center justify-end px-2 focus:outline-none active:opacity-70 transition-opacity">
+<p class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0">Salva</p>
+</button>
+</div>
+<p class="text-slate-900 dark:text-white tracking-tight text-[28px] font-bold leading-tight">Nuova Transazione</p>
+</div>
+<!-- Main Scrollable Content -->
+<div class="flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- Segmented Control -->
+<div class="px-4 py-2">
+<div class="flex h-10 w-full items-center justify-center rounded-lg bg-gray-200 dark:bg-[#282f39] p-1 relative">
+<div class="relative flex w-full h-full">
+<!-- Radio Inputs for logic -->
+<input checked="" class="peer/expense hidden" id="type_expense" name="tx_type" type="radio"/>
+<input class="peer/income hidden" id="type_income" name="tx_type" type="radio"/>
+<!-- Moving Background (Optional enhancement simplified with basic state) -->
+<!-- Expense Label -->
+<label class="flex-1 flex cursor-pointer items-center justify-center rounded-[6px] text-sm font-medium transition-all duration-200 text-slate-500 dark:text-[#9da8b9] peer-checked/expense:bg-white dark:peer-checked/expense:bg-background-dark peer-checked/expense:text-slate-900 dark:peer-checked/expense:text-white peer-checked/expense:shadow-sm" for="type_expense">
+                            Uscita
+                        </label>
+<!-- Income Label -->
+<label class="flex-1 flex cursor-pointer items-center justify-center rounded-[6px] text-sm font-medium transition-all duration-200 text-slate-500 dark:text-[#9da8b9] peer-checked/income:bg-white dark:peer-checked/income:bg-background-dark peer-checked/income:text-primary dark:peer-checked/income:text-primary peer-checked/income:shadow-sm" for="type_income">
+                            Entrata
+                        </label>
+</div>
+</div>
+</div>
+<!-- Amount Display -->
+<div class="flex flex-col items-center justify-center py-6 px-4">
+<div class="relative flex items-baseline justify-center">
+<span class="text-slate-400 dark:text-[#9da8b9] text-3xl font-bold mr-2">€</span>
+<input autofocus="" class="bg-transparent text-center w-full max-w-[200px] text-5xl font-bold text-slate-900 dark:text-white border-none focus:ring-0 p-0 placeholder-slate-600 caret-primary" inputmode="decimal" type="text" value="0,00"/>
+</div>
+</div>
+<!-- OCR Button -->
+<div class="flex px-4 pb-8 justify-center">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-5 bg-primary/10 hover:bg-primary/20 text-primary gap-2 text-sm font-bold leading-normal transition-colors duration-200">
+<span class="material-symbols-outlined text-[20px]">document_scanner</span>
+<span class="truncate">Scansiona Ricevuta</span>
+</button>
+</div>
+<!-- Form Fields Group -->
+<div class="px-4 flex flex-col gap-6">
+<!-- Main Details Group -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-surface-dark divide-y divide-gray-100 dark:divide-gray-800 border border-gray-100 dark:border-gray-800/50">
+<!-- Date & Time -->
+<div class="flex items-center gap-3 px-4 py-4 justify-between active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer group">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center size-8 rounded-full bg-blue-500/10 text-blue-500">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-normal truncate">Data</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-primary text-sm font-medium">Oggi, 14:30</p>
+</div>
+</div>
+<!-- Category -->
+<div class="flex items-center gap-3 px-4 py-4 justify-between active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center size-8 rounded-full bg-orange-500/10 text-orange-500">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-normal truncate">Categoria</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-text-secondary text-sm font-normal">Seleziona...</p>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">chevron_right</span>
+</div>
+</div>
+<!-- Payment Method -->
+<div class="flex items-center gap-3 px-4 py-4 justify-between active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center size-8 rounded-full bg-purple-500/10 text-purple-500">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-normal truncate">Metodo</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-slate-900 dark:text-white text-sm font-medium">Carta di Credito</p>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">chevron_right</span>
+</div>
+</div>
+<!-- Bank Account -->
+<div class="flex items-center gap-3 px-4 py-4 justify-between active:bg-gray-50 dark:active:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-3 flex-1 min-w-0">
+<div class="flex items-center justify-center size-8 rounded-full bg-emerald-500/10 text-emerald-500">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-normal truncate">Conto</p>
+</div>
+<div class="flex items-center gap-2">
+<p class="text-slate-900 dark:text-white text-sm font-medium">Banca Principale</p>
+<span class="material-symbols-outlined text-text-secondary text-[20px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Notes / Description -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800/50">
+<div class="flex items-start gap-3 px-4 py-3">
+<div class="flex items-center justify-center size-8 rounded-full bg-gray-500/10 text-gray-500 mt-1 shrink-0">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-slate-900 dark:text-white text-base font-normal placeholder-text-secondary resize-none p-0 py-1.5 h-24 leading-normal" placeholder="Aggiungi una nota o descrizione..."></textarea>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Button -->
+<div class="absolute bottom-0 w-full p-4 bg-gradient-to-t from-background-light via-background-light to-transparent dark:from-background-dark dark:via-background-dark dark:to-transparent pt-8 z-20">
+<button class="w-full flex cursor-pointer items-center justify-center rounded-xl h-12 px-4 bg-primary text-white gap-2 text-base font-bold leading-normal shadow-lg shadow-primary/25 hover:bg-blue-600 active:scale-[0.98] transition-all">
+                Salva Transazione
+            </button>
+</div>
+</div>
+</body></html>

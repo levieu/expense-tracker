@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Esporta Dati JSON</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased text-slate-900 dark:text-white transition-colors duration-300">
+<div class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Header -->
+<div class="sticky top-0 z-20 flex items-center bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md p-4 pb-2 justify-between border-b border-slate-200 dark:border-slate-800">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">arrow_back_ios_new</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-[17px] font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Esporta Dati</h2>
+<div class="size-10"></div> <!-- Spacer for visual balance -->
+</div>
+<!-- Main Content Scroll Area -->
+<div class="flex-1 flex flex-col items-center px-4 pt-8 pb-32 w-full max-w-lg mx-auto">
+<!-- Hero Icon / Illustration -->
+<div class="mb-6 flex flex-col items-center justify-center animate-fade-in-up">
+<div class="group relative flex h-24 w-24 items-center justify-center rounded-[2rem] bg-gradient-to-br from-primary/20 to-primary/5 shadow-xl shadow-primary/10 mb-6">
+<span class="material-symbols-outlined text-[48px] text-primary drop-shadow-sm">data_object</span>
+<!-- Decorative elements -->
+<div class="absolute -right-2 -top-2 size-6 rounded-full bg-background-dark border-2 border-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px] text-green-400">check</span>
+</div>
+</div>
+<!-- Headline -->
+<div class="text-center max-w-xs">
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">Esporta le tue transazioni</h1>
+<p class="text-slate-500 dark:text-slate-400 text-[15px] leading-relaxed">
+                        Scarica una copia completa in formato JSON per il backup o l'analisi esterna.
+                    </p>
+</div>
+</div>
+<!-- Stats / Summary Card (Modified DescriptionList) -->
+<div class="w-full bg-white dark:bg-[#18202b] rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden mb-8">
+<div class="px-5 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-[#1c2530]/50 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">analytics</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Riepilogo Export</span>
+</div>
+<div class="grid grid-cols-2 divide-x divide-slate-100 dark:divide-slate-800 border-b border-slate-100 dark:border-slate-800">
+<div class="p-4 flex flex-col gap-1">
+<span class="text-[13px] text-slate-500 dark:text-slate-400 font-medium">Transazioni</span>
+<span class="text-slate-900 dark:text-white text-base font-semibold">1,240</span>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<span class="text-[13px] text-slate-500 dark:text-slate-400 font-medium">Formato</span>
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20">JSON</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 divide-x divide-slate-100 dark:divide-slate-800">
+<div class="p-4 flex flex-col gap-1">
+<span class="text-[13px] text-slate-500 dark:text-slate-400 font-medium">Periodo</span>
+<span class="text-slate-900 dark:text-white text-base font-semibold">Tutto</span>
+</div>
+<div class="p-4 flex flex-col gap-1">
+<span class="text-[13px] text-slate-500 dark:text-slate-400 font-medium">Dimensione st.</span>
+<span class="text-slate-900 dark:text-white text-base font-semibold">~450KB</span>
+</div>
+</div>
+</div>
+<!-- JSON Preview Snippet -->
+<div class="w-full mb-6">
+<div class="flex items-center justify-between mb-2 px-1">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">code</span> Anteprima
+                    </span>
+<span class="text-[10px] px-2 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono font-medium tracking-wide">READ ONLY</span>
+</div>
+<div class="w-full bg-[#0d1117] rounded-xl ring-1 ring-slate-200 dark:ring-slate-800 p-4 font-mono text-[11px] md:text-xs overflow-x-auto relative shadow-inner">
+<!-- Syntax Highlighting Simulation -->
+<pre class="text-slate-400 leading-relaxed font-mono whitespace-pre"><span class="text-yellow-600 dark:text-yellow-500">{</span>
+  <span class="text-sky-600 dark:text-sky-400">"export_info"</span>: <span class="text-yellow-600 dark:text-yellow-500">{</span>
+    <span class="text-sky-600 dark:text-sky-400">"generated_at"</span>: <span class="text-emerald-600 dark:text-emerald-400">"2023-10-27T14:30:00Z"</span>,
+    <span class="text-sky-600 dark:text-sky-400">"app_version"</span>: <span class="text-orange-500 dark:text-orange-400">2.4.1</span>
+  <span class="text-yellow-600 dark:text-yellow-500">}</span>,
+  <span class="text-sky-600 dark:text-sky-400">"data"</span>: <span class="text-purple-500 dark:text-purple-400">[</span>
+    <span class="text-yellow-600 dark:text-yellow-500">{</span>
+      <span class="text-sky-600 dark:text-sky-400">"id"</span>: <span class="text-emerald-600 dark:text-emerald-400">"tx_99281"</span>,
+      <span class="text-sky-600 dark:text-sky-400">"amount"</span>: <span class="text-orange-500 dark:text-orange-400">45.00</span>,
+      <span class="text-sky-600 dark:text-sky-400">"currency"</span>: <span class="text-emerald-600 dark:text-emerald-400">"EUR"</span>
+    <span class="text-yellow-600 dark:text-yellow-500">}</span>,
+    <span class="text-slate-600 dark:text-slate-500">...</span>
+  <span class="text-purple-500 dark:text-purple-400">]</span>
+<span class="text-yellow-600 dark:text-yellow-500">}</span></pre>
+<!-- Fade out effect at the bottom of code -->
+<div class="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#0d1117] to-transparent pointer-events-none rounded-b-xl"></div>
+</div>
+</div>
+</div>
+<!-- Sticky Footer Action -->
+<div class="fixed bottom-0 left-0 w-full z-30 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-t border-slate-200 dark:border-slate-800 p-4 pb-8 flex flex-col items-center">
+<div class="w-full max-w-lg flex flex-col gap-4">
+<button class="group w-full bg-primary hover:bg-blue-600 active:scale-[0.98] transition-all duration-200 text-white font-semibold text-[17px] py-4 rounded-xl shadow-lg shadow-primary/25 flex items-center justify-center gap-2.5 relative overflow-hidden">
+<!-- Button sheen effect -->
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+<span class="material-symbols-outlined text-[22px]">ios_share</span>
+<span>Genera ed Esporta JSON</span>
+</button>
+<div class="flex items-start gap-2 px-4 opacity-80">
+<span class="material-symbols-outlined text-[14px] text-slate-400 dark:text-slate-500 mt-0.5">lock</span>
+<p class="text-center text-[12px] text-slate-500 dark:text-slate-400 leading-tight">
+                        Questo file contiene dati finanziari sensibili. Condividilo e salvalo solo su dispositivi sicuri.
+                    </p>
+</div>
+</div>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configurazione Iniziale Banca</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#111418] dark:text-white overflow-x-hidden antialiased">
+<div class="relative flex h-full min-h-screen w-full flex-col group/design-root">
+<!-- TopAppBar -->
+<div class="flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10">
+<div class="text-[#111418] dark:text-white flex size-12 shrink-0 items-center justify-start cursor-pointer transition-opacity hover:opacity-70">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</div>
+<div class="flex-1 flex justify-center">
+<!-- PageIndicators embedded in header for iOS style -->
+<div class="flex flex-row items-center justify-center gap-2">
+<div class="h-2 w-2 rounded-full bg-primary"></div>
+<div class="h-2 w-2 rounded-full bg-[#d1d5db] dark:bg-[#3b4554]"></div>
+<div class="h-2 w-2 rounded-full bg-[#d1d5db] dark:bg-[#3b4554]"></div>
+</div>
+</div>
+<div class="size-12 shrink-0"></div> <!-- Spacer for balance -->
+</div>
+<div class="flex flex-col flex-1 px-4 max-w-md mx-auto w-full">
+<!-- HeadlineText -->
+<h1 class="text-[#111418] dark:text-white tracking-tight text-[32px] font-bold leading-tight text-center pt-2 pb-2">
+                Configurazione Banca
+            </h1>
+<!-- BodyText -->
+<p class="text-[#637588] dark:text-[#9ca3af] text-base font-normal leading-normal pb-6 text-center">
+                Inserisci i dettagli del tuo conto principale per iniziare a tracciare le spese.
+            </p>
+<!-- Image / Visual Anchor -->
+<div class="flex w-full justify-center pb-8">
+<div class="w-full max-w-[280px] aspect-[16/9] rounded-xl overflow-hidden shadow-lg relative bg-gradient-to-br from-primary/80 to-primary/40 flex items-center justify-center border border-white/10">
+<div class="absolute inset-0 opacity-20 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<span class="material-symbols-outlined text-white text-6xl drop-shadow-md z-10">account_balance_wallet</span>
+<!-- Invisible image for structure/accessibility requirement -->
+<img class="absolute inset-0 w-full h-full opacity-0" data-alt="Abstract wallet visualization with gradient background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2hrzLmw5VEtJ8qZ00YN1JdSOr8M12iMc3_8VqfzH5qtAryFW5TpthXYx7oWOunEbyRIAKAmEyGr3Ve4i-9NseMapFy-1zl5cKcQaiaaC89JefcQ9QG0aAx9HXrR3OP2yWNjDrwHWG3quXb93PI_C3EeUeIVyGwgbsuSzUQTLskGpU2Q4B-bo5iMJSYNpJiRGDgh_QNEEEI2wnHxXxX5qHXaVcEcVFmktNVyFFeilAVOZ_9GVJtHs0HYp4s0rw3moqiZNkKRVJZiM"/>
+</div>
+</div>
+<!-- Inputs Section -->
+<div class="flex flex-col gap-5 w-full">
+<!-- Bank Name Input -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-[#111418] dark:text-white" for="bankName">Nome della Banca</label>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-[#637588] dark:text-[#9ca3af]">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</span>
+<input class="w-full bg-white dark:bg-[#1C1C1E] border border-[#d1d5db] dark:border-[#2C2C2E] rounded-xl py-4 pl-12 pr-4 text-base text-[#111418] dark:text-white placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-sm" id="bankName" placeholder="Es. Intesa Sanpaolo" type="text"/>
+</div>
+</div>
+<!-- Balance Input -->
+<div class="flex flex-col gap-2">
+<label class="text-sm font-medium text-[#111418] dark:text-white" for="balance">Saldo Iniziale</label>
+<div class="relative flex items-center">
+<span class="absolute left-4 text-[#111418] dark:text-white font-semibold text-lg">€</span>
+<input class="w-full bg-white dark:bg-[#1C1C1E] border border-[#d1d5db] dark:border-[#2C2C2E] rounded-xl py-4 pl-12 pr-4 text-2xl font-semibold text-[#111418] dark:text-white placeholder-[#9ca3af] focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all shadow-sm" id="balance" inputmode="decimal" placeholder="0,00" type="number"/>
+</div>
+<p class="text-xs text-[#637588] dark:text-[#9ca3af] px-1">Questo saldo verrà utilizzato per calcolare il tuo patrimonio netto.</p>
+</div>
+<!-- Toggle Switch -->
+<div class="flex items-center justify-between bg-white dark:bg-[#1C1C1E] border border-[#d1d5db] dark:border-[#2C2C2E] p-4 rounded-xl shadow-sm mt-2">
+<div class="flex flex-col">
+<span class="text-base font-medium text-[#111418] dark:text-white">Conto Predefinito</span>
+<span class="text-xs text-[#637588] dark:text-[#9ca3af]">Usa per le nuove transazioni</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/30 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Spacer to push button to bottom -->
+<div class="flex-grow min-h-[40px]"></div>
+<!-- Primary Action Button -->
+<div class="pb-8 pt-4">
+<button class="w-full bg-primary hover:bg-blue-600 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-primary/20 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2">
+                    Salva e Continua
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

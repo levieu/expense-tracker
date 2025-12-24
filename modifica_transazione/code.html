@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modifica Transazione</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1C2632",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen flex flex-col font-display selection:bg-primary/30">
+<!-- Top App Bar -->
+<div class="sticky top-0 z-50 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md px-4 py-3 justify-between border-b border-slate-200 dark:border-slate-800">
+<button class="text-primary text-base font-medium leading-normal tracking-[0.015em] shrink-0 active:opacity-70 transition-opacity">
+            Annulla
+        </button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Modifica Transazione</h2>
+<button class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 active:opacity-70 transition-opacity">
+            Salva
+        </button>
+</div>
+<div class="flex-1 flex flex-col px-4 pt-6 pb-12 max-w-lg mx-auto w-full space-y-6">
+<!-- Amount Section -->
+<div class="flex flex-col items-center justify-center space-y-4">
+<div class="relative">
+<span class="absolute left-[-1.5rem] top-1 text-slate-400 dark:text-slate-500 text-2xl font-medium">€</span>
+<input class="bg-transparent text-center text-5xl font-bold text-slate-900 dark:text-white border-none focus:ring-0 p-0 w-48 placeholder-slate-300 dark:placeholder-slate-700" inputmode="decimal" type="text" value="45.50"/>
+</div>
+<!-- Segmented Control -->
+<div class="flex w-full max-w-[300px] h-9 items-center justify-center rounded-lg bg-slate-200 dark:bg-[#282f39] p-1">
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[calc(0.5rem-2px)] px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#101822] has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">
+<span class="truncate">Spesa</span>
+<input checked="" class="invisible w-0 absolute" name="type" type="radio" value="Expense"/>
+</label>
+<label class="flex cursor-pointer h-full grow items-center justify-center overflow-hidden rounded-[calc(0.5rem-2px)] px-2 transition-all has-[:checked]:bg-white dark:has-[:checked]:bg-[#101822] has-[:checked]:shadow-sm has-[:checked]:text-primary dark:has-[:checked]:text-white text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">
+<span class="truncate">Entrata</span>
+<input class="invisible w-0 absolute" name="type" type="radio" value="Income"/>
+</label>
+</div>
+</div>
+<!-- Group 1: Timing -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10">
+<!-- Date -->
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between cursor-pointer active:bg-slate-50 dark:active:bg-white/5 transition-colors border-b border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-primary shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal flex-1 truncate">Data</p>
+</div>
+<div class="shrink-0 flex items-center gap-2">
+<p class="bg-slate-100 dark:bg-slate-800 text-primary px-3 py-1 rounded-md text-sm font-medium leading-normal">24 Ott, 2023</p>
+</div>
+</div>
+<!-- Time -->
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between cursor-pointer active:bg-slate-50 dark:active:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-primary shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal flex-1 truncate">Orario</p>
+</div>
+<div class="shrink-0 flex items-center gap-2">
+<p class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-3 py-1 rounded-md text-sm font-medium leading-normal">14:30</p>
+</div>
+</div>
+</div>
+<!-- Group 2: Details -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10">
+<!-- Category -->
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between cursor-pointer active:bg-slate-50 dark:active:bg-white/5 transition-colors border-b border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-orange-500 shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal flex-1 truncate">Categoria</p>
+</div>
+<div class="shrink-0 flex items-center gap-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Spesa</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-2 px-4 py-3 min-h-[80px]">
+<div class="flex items-center gap-3 mb-1">
+<div class="text-slate-400 dark:text-slate-500 flex items-center justify-center shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">notes</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal">Descrizione</p>
+</div>
+<textarea class="w-full bg-slate-50 dark:bg-slate-900/50 text-slate-900 dark:text-white text-sm rounded-lg border-0 focus:ring-1 focus:ring-primary p-3 resize-none placeholder-slate-400" placeholder="Aggiungi note..." rows="3">Spesa settimanale al Carrefour</textarea>
+</div>
+</div>
+<!-- Group 3: Payment Info -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10">
+<!-- Bank -->
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between cursor-pointer active:bg-slate-50 dark:active:bg-white/5 transition-colors border-b border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-slate-400 dark:bg-slate-600 shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">account_balance</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal flex-1 truncate">Banca</p>
+</div>
+<div class="shrink-0 flex items-center gap-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Intesa Sanpaolo</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+<!-- Payment Method -->
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between cursor-pointer active:bg-slate-50 dark:active:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-slate-400 dark:bg-slate-600 shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">credit_card</span>
+</div>
+<p class="text-slate-900 dark:text-white text-base font-medium leading-normal flex-1 truncate">Metodo</p>
+</div>
+<div class="shrink-0 flex items-center gap-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-normal leading-normal">Debit **** 1234</p>
+<span class="material-symbols-outlined text-slate-400 text-lg">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Group 4: Status -->
+<div class="flex flex-col overflow-hidden rounded-xl bg-surface-light dark:bg-surface-dark shadow-sm ring-1 ring-slate-900/5 dark:ring-white/10">
+<div class="flex items-center gap-4 px-4 min-h-[56px] justify-between">
+<div class="flex items-center gap-3">
+<div class="text-white flex items-center justify-center rounded-lg bg-green-500 shrink-0 size-8">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-base font-medium leading-tight">Verificata</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-tight">Controllata nell'estratto conto</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+<!-- Delete Action -->
+<div class="pt-4">
+<button class="w-full py-3 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 font-medium text-base active:bg-red-100 dark:active:bg-red-900/30 transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+                Elimina Transazione
+            </button>
+</div>
+</div>
+</body></html>
